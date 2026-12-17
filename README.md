@@ -2,7 +2,7 @@
 
 一个给 **AI 编码代理** 用的 ANSYS Mechanical 静力结构仿真工作流：**前处理审查页 → 用户确认 → 求解 → 后处理结果页**。
 
-它不是插件，而是一个 **DeepSeek Harness (DSH) 技能**（`SKILL.md` + 一套可独立运行的 Python 脚本）。放到 `~/.dsh/skills/fea-sim-workflow/` 后，在任意对话里说一句「用 fea-sim-workflow 给 `<模型>` 做静力仿真：……」，AI 就会按这套流程走完整个仿真并产出两页中文审查报告（脚本本身不依赖 DSH，也可以手动用 CLI 运行）。
+它不是插件，而是一个 **DeepSeek Harness (DSH) 技能**（`SKILL.md` + 一套可独立运行的 Python 脚本）。本机实体目录是 **`C:\DSH\插件\fea-sim-workflow`**，DSH 从 `~/.dsh/skills/fea-sim-workflow` 发现它——那里是一个指向实体目录的目录联结（junction），不是副本，不要删。装到别的机器上：把本文件夹放到任意位置，再在 `~/.dsh/skills/` 下创建同名目录联结（或复制）即可。之后在任意对话里说一句「用 fea-sim-workflow 给 `<模型>` 做静力仿真：……」，AI 就会按这套流程走完整个仿真并产出两页中文审查报告（脚本本身不依赖 DSH，也可以手动用 CLI 运行）。来龙去脉与升级说明见本机档案 `HISTORY.md`（不入公开仓库）。
 
 ## 它做什么
 
@@ -30,7 +30,7 @@ CAD 模型 + 前处理输入 (config.json)
 
 ```powershell
 $py  = '<你的 python.exe>'
-$fea = '<本技能目录>\scripts\fea.py'
+$fea = '<本技能目录>\scripts\fea.py'   # 本机 = C:\DSH\插件\fea-sim-workflow\scripts\fea.py
 $env:PYTHONIOENCODING = 'utf-8'
 
 & $py $fea survey <model.step> --out <outdir>   # 只导入并列出零件/面清单 geom.json（选面用）

@@ -15,14 +15,14 @@ metadata:
 ## 环境
 
 - Python：任意 3.10+ 的 Python 虚拟环境，装好 `requirements.txt` 里的依赖（ansys-mechanical-core、ansys-mapdl-reader、pyvista、gmsh、numpy）；把下面命令里的 `$py` 换成你自己的 python.exe（本机上通常是工作仓库根目录下的 `.venv-ansys\Scripts\python.exe`）
-- 脚本：`<本技能目录>\scripts\fea.py`（同目录 fea_mech.py / fea_select.py / fea_report.py / fea_fields.py）
+- 脚本：`<本技能目录>\scripts\fea.py`（同目录 fea_mech.py / fea_select.py / fea_report.py / fea_fields.py）。**本机技能实体目录 = `C:\DSH\插件\fea-sim-workflow`**（`~\.dsh\skills\fea-sim-workflow` 是指向它的目录联结，DSH 从那里发现本技能）
 - 运行前设 `$env:PYTHONIOENCODING='utf-8'`（PowerShell）
 - ANSYS Mechanical 2026 R1 已装（AWP_ROOT261）；许可默认 `ANSYSLMD_LICENSE_FILE=1055@localhost`
 - 每次 `prep` / `run` 都会新起一个 Mechanical 进程（30–90 s，单次求解约 25–35 s）
 
 ```powershell
 $py = '<你的 python.exe>'
-$fea = "$env:USERPROFILE\.dsh\skills\fea-sim-workflow\scripts\fea.py"
+$fea = '<本技能目录>\scripts\fea.py'   # 本机 = C:\DSH\插件\fea-sim-workflow\scripts\fea.py
 $env:PYTHONIOENCODING = 'utf-8'
 & $py $fea prep  <task>\config.json          # 前处理（不求解）→ <outdir>\front_review.html
 & $py $fea run   <task>\config.json          # 求解 → <outdir>\post_review.html
