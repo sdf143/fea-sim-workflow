@@ -1,0 +1,25 @@
+{
+  "project": "示例：悬臂支架 100 N 端部载荷",
+  "model": "C:/path/to/your/model.step",
+  "outdir": "run",
+  "short": "Bracket case",
+  "material": { "name": "PLA", "E_GPa": 3.5, "nu": 0.35, "rho_kgm3": 1240 },
+  "mesh": { "element_size_mm": 2.0 },
+  "contact": { "mode": "bonded" },
+  "weak_springs": "off",
+  "outputs": ["total_deformation", "equivalent_stress", "maximum_principal_stress"],
+  "constraints": [
+    {
+      "label": "底座端面（长轴 min 端）固定",
+      "select": { "type": "end", "part": "base", "axis": "auto", "side": "min" }
+    }
+  ],
+  "loads": [
+    {
+      "label": "悬臂端面（长轴 max 端）施加 -Z 100 N",
+      "vector_n": [0, 0, -100],
+      "select": { "type": "end", "part": "arm", "axis": "auto", "side": "max" }
+    }
+  ],
+  "question": "示例：底座固定、悬臂端部受 100 N 向下的力，求总变形与等效应力。把 part 名换成 survey 打印的零件名。"
+}

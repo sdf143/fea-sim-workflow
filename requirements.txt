@@ -1,0 +1,8 @@
+# Python packages used by fea-sim-workflow
+ansys-mechanical-core>=0.13
+ansys-mapdl-reader>=0.56
+pyvista>=0.49
+vtk
+numpy
+gmsh>=4.15
+pillow
